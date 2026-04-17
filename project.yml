@@ -1,0 +1,49 @@
+# xcodegen project definition — run `xcodegen generate` on your Mac to produce Blue.xcodeproj
+# Install xcodegen: brew install xcodegen
+
+name: Blue
+options:
+  bundleIdPrefix: com.junior
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  Blue:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/Blue
+    resources:
+      - path: Resources/Assets.xcassets
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleName: Blue
+        CFBundleDisplayName: Blue
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSHealthShareUsageDescription: "Blue reads health data (sleep, HRV, steps, heart rate) to include in your morning briefing."
+        NSLocationWhenInUseUsageDescription: "Blue uses your location for location-aware commands like /arrive and /best."
+        NSCalendarsUsageDescription: "Blue reads your calendar to include today's events in your morning briefing."
+    entitlements:
+      path: Resources/Blue.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.junior.blue
+        DEVELOPMENT_TEAM: ""  # Set your Team ID here or in Xcode
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
